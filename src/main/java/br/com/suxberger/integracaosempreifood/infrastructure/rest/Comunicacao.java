@@ -126,64 +126,74 @@ public class Comunicacao {
 		
 		System.out.println("ACHOU COM DESCRICAO SITE: "+count);
 		List<ProdutoSiteMercado> listaMercadoPadrao2 = new ArrayList<ProdutoSiteMercado>();
-		if (listaSite.size() > listaPadrao.size()) {
-			for (Produto p : listaPadrao) {
-				ProdutoSiteMercado i = new ProdutoSiteMercado();
-				i.setCategoria(p.getDescricaoGrupo());
-				i.setCodigoBarra(p.getCodigoPersonalizado());
-				i.setDepartamento(p.getDescricaoGrupo());
-				i.setDescricao(p.getDescricao());
-				i.setIdLoja("6802");
-				i.setMarca(p.getDescricaoGrupo());
-				i.setNome(p.getNomeProduto());
-				i.setQuantidadeEstoqueAtual(p.getSaldoEstoque());
-				i.setSubCategoria(p.getDescricaoGrupo());
-				i.setUnidade(p.getDescricaoUnidade());
-				i.setValidadeProxima("false");
-				if (p.getDescricao().equals("SITE")) {
-					i.setAtivo("true");
-				}else {
-					i.setAtivo("false");
-				}
-				i.setValor(p.getValorUnidade());
-				for(Produto p2 : listaSite) {
-					if (p.getCodigoProduto().equals(p2.getCodigoProduto())) {
-						p2.setValorUnidade(p.getValorUnidade());
-						i.setValor(p2.getValorUnidade());
-					}
-				}
-				i.setVolume("");
-				listaMercadoPadrao2.add(i);
-			}
-		} else {
-			for (Produto p : listaSite) {
-				ProdutoSiteMercado i = new ProdutoSiteMercado();
-				i.setCategoria(p.getDescricaoGrupo());
-				i.setCodigoBarra(p.getCodigoPersonalizado());
-				i.setDepartamento(p.getDescricaoGrupo());
-				i.setDescricao(p.getDescricao());
-				i.setIdLoja("6802");
-				i.setMarca(p.getDescricaoGrupo());
-				i.setNome(p.getNomeProduto());
-				i.setQuantidadeEstoqueAtual(p.getSaldoEstoque());
-				i.setSubCategoria(p.getDescricaoGrupo());
-				i.setUnidade(p.getDescricaoUnidade());
-				i.setValidadeProxima("false");
-				if (p.getDescricao().equals("SITE")) {
-					i.setAtivo("true");
-				}else {
-					i.setAtivo("false");
-				}
-				i.setValor(p.getValorUnidade());
-				for(Produto p2 : listaPadrao) {
-					if (p.getCodigoProduto().equals(p2.getCodigoProduto())) {
-						p2.setValorUnidade(p.getValorUnidade());
-					}
-				}
-				i.setVolume("");
-				listaMercadoPadrao2.add(i);
-			}
+		
+		/*
+		int padrao = 0;
+		for(Produto p : listaPadrao) {
+			padrao++;
+			System.out.println(p.getCodigoProduto());
+			System.out.println(p.getNomeProduto());
+			System.out.println(p.getDescricao());
+			System.out.println(p.getValorUnidade());
+			System.out.println("================================================================================");
 		}
+		System.out.println("TOTAL LISTA PADRAO: " + padrao);
+		
+		int site=0;
+		for(Produto p : listaSite) {
+			site++;
+			System.out.println(p.getCodigoProduto());
+			System.out.println(p.getNomeProduto());
+			System.out.println(p.getDescricao());
+			System.out.println(p.getValorUnidade());
+			System.out.println("================================================================================");
+		}
+		System.out.println("TOTAL LISTA SITE: " + site);
+		*/
+		
+		for (Produto p : listaSite) {
+			
+			for(Produto produto : listaPadrao) {
+				
+				if (p.getCodigoProduto().equals(produto.getCodigoProduto())) {
+					System.out.println("////////////////////////////////////////////////////////////");
+					p.setValorUnidade(produto.getValorUnidade());
+					System.out.println(p.getCodigoProduto());
+					System.out.println(p.getNomeProduto());
+					System.out.println(p.getDescricao());
+					System.out.println(p.getValorUnidade());
+					
+				}
+				
+			}
+			
+		}
+		
+		for (Produto p : listaPadrao) {
+			ProdutoSiteMercado i = new ProdutoSiteMercado();
+			i.setAtivo("false");
+			i.setValor(p.getValorUnidade());
+			for (Produto p2 : listaSite) {
+				if (p.getCodigoProduto().equals(p2.getCodigoProduto())) {
+					i.setAtivo("true");;
+				}
+			}
+			i.setCategoria(p.getDescricaoGrupo());
+			i.setCodigoBarra(p.getCodigoPersonalizado());
+			i.setDepartamento(p.getDescricaoGrupo());
+			i.setDescricao(p.getDescricao());
+			i.setIdLoja("6802");
+			i.setMarca(p.getDescricaoGrupo());
+			i.setNome(p.getNomeProduto());
+			i.setQuantidadeEstoqueAtual(p.getSaldoEstoque());
+			i.setSubCategoria(p.getDescricaoGrupo());
+			i.setUnidade(p.getDescricaoUnidade());
+			i.setValidadeProxima("false");
+			i.setVolume("");
+			listaMercadoPadrao2.add(i);
+			
+		}
+		
 		
 		/*
 		for (Produto l : listaProdutos) {
@@ -215,15 +225,14 @@ public class Comunicacao {
 				ifood.setVolume("");
 				listaMercado.add(ifood);
 			}
-		}*/
+		}
+		*/
 		
 		for (ProdutoSiteMercado p : listaMercadoPadrao2) {
 			System.out.println(p.getCodigoBarra() + " | " + p.getNome() + " | " + p.getValor() + " | " + p.getAtivo());
 		}
 		
-		//for (ProdutoSiteMercado p : listaMercado) {
-		//	System.out.println(p.getCodigoBarra() + " | " + p.getNome() + " | " + p.getValor() + " | " + p.getAtivo());
-		//}git
+		
 		
 		String url = "https://service.sitemercado.com.br/api/v1/oauth/token";
 		String requestJson = "{\"client_id\": \"***REMOVIDO***\",\r\n" + 
