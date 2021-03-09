@@ -223,7 +223,7 @@ public class Comunicacao {
 		
 		//for (ProdutoSiteMercado p : listaMercado) {
 		//	System.out.println(p.getCodigoBarra() + " | " + p.getNome() + " | " + p.getValor() + " | " + p.getAtivo());
-		//}
+		//}git
 		
 		String url = "https://service.sitemercado.com.br/api/v1/oauth/token";
 		String requestJson = "{\"client_id\": \"***REMOVIDO***\",\r\n" + 
