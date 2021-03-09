@@ -151,6 +151,7 @@ public class Comunicacao {
 		System.out.println("TOTAL LISTA SITE: " + site);
 		*/
 		
+		/*
 		for (Produto p : listaSite) {
 			
 			for(Produto produto : listaPadrao) {
@@ -167,7 +168,7 @@ public class Comunicacao {
 				
 			}
 			
-		}
+		}*/
 		
 		for (Produto p : listaPadrao) {
 			ProdutoSiteMercado i = new ProdutoSiteMercado();
